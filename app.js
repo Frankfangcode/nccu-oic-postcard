@@ -1,5 +1,5 @@
 {
-const ARTIFACT_URL='https://frankfangcode.github.io/nccu-oic-postcard/'; // public site: shared links point here when this page is previewed inside another page
+const ARTIFACT_URL='https://nccu-oic.github.io/nccu-oic-postcard/'; // public site: shared links point here when this page is previewed inside another page, or opened at its old address
 const OIC_MAIL='oic@nccu.edu.tw'; // who receives cards sent to NCCU
 const $=i=>document.getElementById(i),T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TX={
@@ -28,7 +28,7 @@ async function enc(s){const a=new TextEncoder().encode(JSON.stringify([1,s.dir==
 async function dec(h){const m=/card-([zr][A-Za-z0-9-]+)/.exec(h||'');if(!m||m[1].length>9000)return null;try{let a=u64(m[1].slice(1));if(m[1][0]==='z')a=await pipe(a,DecompressionStream);if(a.length>20000)return null;const d=JSON.parse(new TextDecoder().decode(a)),S=(x,n)=>String(x??'').slice(0,n);if(!CT[d[2]])return null;
  const dir=d[1]?'in':'out',sc1=S(d[3],120);
  return{dir,who:dir==='out'?'':!sc1?'a':['p','x','a'].includes(d[10])?d[10]:'',c:d[2],school:sc1,mood:MOOD[d[4]]?d[4]:'day',to:S(d[5],50),from:S(d[6],50),msg:S(d[7],300),sig:(Array.isArray(d[8])?d[8]:[]).slice(0,60).map(x=>S(x,800)),date:/^\d{4}-\d\d-\d\d$/.test(d[9])?d[9]:today()}}catch(e){return null}}
-const base=()=>ARTIFACT_URL&&window.parent!==window?ARTIFACT_URL:location.href.split('#')[0];
+const base=()=>ARTIFACT_URL&&(window.parent!==window||location.hostname==='frankfangcode.github.io')?ARTIFACT_URL:location.href.split('#')[0];
 const store={get(){try{return JSON.parse(localStorage.getItem('oicpc.box'))||[]}catch(e){return[]}},add(kind,code,s){const l=this.get().filter(x=>x.code!==code);l.unshift({kind,code,school:s.school,c:s.c,dir:s.dir,date:s.date});try{localStorage.setItem('oicpc.box',JSON.stringify(l.slice(0,60)))}catch(e){}boxn()}};
 const boxn=()=>{const n=store.get().length;$('boxn').textContent=n||''};
 

@@ -1,5 +1,7 @@
 # 政大姊妹校立體明信片 NCCU Partner Postcards
 
+> **正本已搬到 <https://github.com/NCCU-OIC/nccu-oic-postcard>，以後的更新都在那裡。** 這個 repo 只保留舊網址，讓已經寄出的明信片連結還能打開，請不要再改這裡。
+
 給政大國合處（OIC）與姊妹校互寄的 3D 立體明信片。提案版，尚未經國合處正式採用。
 
 ## 怎麼用
