@@ -39,7 +39,7 @@ textarea{height:142px;resize:vertical;line-height:1.6;display:block}
 #sigbox{position:relative;border:1.5px dashed #9fb0da;border-radius:10px;background:var(--bg);height:96px}#sig{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}#sigbox span{position:absolute;left:12px;top:8px;pointer-events:none}
 .link{color:var(--b);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:0}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.cta{background:var(--o);color:#2b1b00;font-weight:900;font-size:18px;min-height:54px;border-radius:12px;padding:0 20px;width:100%}.cta:hover{background:#ffb31f}
+.cta{background:var(--o);color:#2b1b00;font-weight:900;font-size:18px;min-height:54px;border-radius:12px;padding:0 20px;width:100%}.cta:hover{background:#ffb31f}.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}#mailbox2oic{display:grid;gap:10px}#mailto{min-height:44px;display:inline-flex;align-items:center;justify-self:start}
 .sec{background:var(--bg);color:var(--n);font-weight:700;min-height:48px;border-radius:12px;padding:0 14px;width:100%}.sec:hover{background:#e4eaf8}
 .foot{position:sticky;bottom:0;background:#fff;margin:auto -22px 0;padding:12px 22px 16px;display:grid;gap:8px;border-top:1px solid var(--ln)}
 #readmsg{white-space:pre-wrap;overflow-wrap:anywhere;font-family:"LXGW WenKai TC","Noto Sans TC",cursive;font-size:19px;line-height:1.75}
@@ -74,7 +74,8 @@ dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px))
  <div class="foot"><button class="cta" id="send"></button></div>
 </section>
 <section id="sent" hidden style="display:flex;flex-direction:column;gap:16px;flex:1">
- <h2 id="senth"></h2><p data-t="sentp">把這條連結寄給對方。對方打開後會看到藍鵲把信送到，拆開、讀信，再直接回一張。</p>
+ <h2 id="senth"></h2><p id="sentp"></p>
+ <div id="mailbox2oic" hidden><a class="cta btn" id="gmail" target="_blank" rel="noopener noreferrer"></a><p class="mut" id="mailp"></p><a class="link" id="mailto"></a></div>
  <input id="linkbox" readonly aria-label="Link"><button class="cta" id="copy" data-t="copy">複製明信片連結</button>
  <div class="two"><button class="sec" id="dlf" data-t="dlf">下載正面圖</button><button class="sec" id="dlb" data-t="dlb">下載背面圖</button></div>
  <p class="mut" data-t="dlp">圖檔是 148 × 105 mm、300 dpi，可以直接印成實體明信片。</p>
