@@ -35,7 +35,7 @@ input,textarea{width:100%;border:1.5px solid var(--ln);border-radius:10px;paddin
 textarea{height:142px;resize:vertical;line-height:1.6;display:block}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #pick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--ln);border-radius:10px;padding:8px 12px;min-height:58px}#pick:hover{border-color:var(--b)}#pick b{display:block;line-height:1.3}#pick i{font-style:normal;margin-left:auto;color:var(--b);font-weight:700;white-space:nowrap}
-#moods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#moods button{min-height:44px;padding:0 2px 7px;border-radius:10px;font-weight:700;font-size:14px;border:2px solid var(--ln);overflow:hidden}#moods button::before{content:"";display:block;height:30px;margin:0 -2px 6px;background:var(--m)}#moods button[aria-pressed=true]{border-color:var(--b);color:var(--b)}
+#who{grid-template-columns:repeat(3,1fr);gap:4px}#who button{font-size:14px;line-height:1.25;padding:4px}#moods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#moods button{min-height:44px;padding:0 2px 7px;border-radius:10px;font-weight:700;font-size:14px;border:2px solid var(--ln);overflow:hidden}#moods button::before{content:"";display:block;height:30px;margin:0 -2px 6px;background:var(--m)}#moods button[aria-pressed=true]{border-color:var(--b);color:var(--b)}
 #sigbox{position:relative;border:1.5px dashed #9fb0da;border-radius:10px;background:var(--bg);height:96px}#sig{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}#sigbox span{position:absolute;left:12px;top:8px;pointer-events:none}
 .link{color:var(--b);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:0}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -66,6 +66,7 @@ dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px))
 <section id="compose" style="display:flex;flex-direction:column;gap:18px;flex:1">
  <h1 data-t="h1">寄一張會站起來的明信片</h1>
  <div class="seg" id="dir"><button data-d="out" data-t="out">從政大寄出</button><button data-d="in" data-t="in">寄回政大</button></div>
+ <div id="whobox" hidden><span class="lab" data-t="whol">我是（可不選）</span><div class="seg" id="who"><button data-w="p"></button><button data-w="x"></button><button data-w="a"></button></div></div>
  <div><span class="lab" id="lsch"></span><button id="pick"><span><b id="psch"></b><span class="mut" id="pcty"></span></span><i data-t="chg">更換</i></button></div>
  <div><span class="lab" data-t="season">時節</span><div id="moods"><button data-m="day" style="--m:linear-gradient(90deg,#00a5d1,#f5a100)" data-t="day">日常</button><button data-m="dusk" style="--m:linear-gradient(90deg,#f7b267,#e5543c)" data-t="dusk">黃昏</button><button data-m="xmas" style="--m:linear-gradient(90deg,#22397d,#dfe9ff)" data-t="xmas">雪夜</button><button data-m="newyear" style="--m:linear-gradient(90deg,#a92438,#f5a100)" data-t="newyear">新年</button></div></div>
  <div><div class="row"><label class="lab" for="msg" data-t="msg">想說的話</label><span class="mut" id="cnt"></span></div><textarea id="msg" maxlength="300"></textarea></div>
@@ -82,10 +83,10 @@ dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px))
  <div class="foot"><button class="sec" id="preview" data-t="preview">看看對方收到的樣子</button><button class="sec" id="again" data-t="again">再寫一張</button></div>
 </section>
 <section id="read" hidden style="display:flex;flex-direction:column;gap:14px;flex:1">
- <h2 id="rh"></h2><p class="mut" id="rs"></p><div id="rbody" hidden><p id="rto" style="font-weight:700"></p><p id="readmsg"></p><p id="rfrom" style="font-weight:700;margin-top:12px"></p></div>
+ <h2 id="rh"></h2><p class="mut" id="rs"></p><div id="rbody" hidden><p id="rto" style="font-weight:700"></p><p id="readmsg"></p><p id="rfrom" style="font-weight:700;margin-top:12px"></p><p class="mut" id="rrole"></p></div>
  <div class="foot"><button class="cta" id="open" data-t="open">拆開明信片</button><button class="cta" id="reply" hidden></button><button class="sec" id="fresh" data-t="fresh">自己寫一張新的</button></div>
 </section></aside>
-<dialog id="dsch"><div class="dh"><div class="row"><h2 data-t="find">找一所姊妹校</h2><button class="x" data-x data-t="close">關閉</button></div><input id="q" type="search" autocomplete="off"><p class="mut" id="qn"></p></div><div id="list"></div></dialog>
+<dialog id="dsch"><div class="dh"><div class="row"><h2 id="pickh">找一所姊妹校</h2><button class="x" data-x data-t="close">關閉</button></div><input id="q" type="search" autocomplete="off"><p class="mut" id="qn"></p></div><div id="list"></div></dialog>
 <dialog id="dbox"><div class="dh"><div class="row"><h2 data-t="box">我的信箱</h2><button class="x" data-x data-t="close">關閉</button></div><label class="lab" for="code" data-t="paste" style="margin:0">收到連結了？貼在這裡打開</label><div class="two" style="grid-template-columns:1fr auto"><input id="code" autocomplete="off"><button class="sec" id="codego" data-t="go" style="width:auto">打開</button></div><p class="mut" data-t="boxp">信箱只存在這台裝置的瀏覽器裡。</p></div><div id="boxlist"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="data.js"></script><script src="three.js"></script><script src="art.js"></script><script src="schools.js"></script><script src="app.js"></script>
